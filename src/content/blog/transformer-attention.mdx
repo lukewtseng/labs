@@ -1,0 +1,53 @@
+---
+title: 'Transformer Attention, in One Post'
+description: 'A compact walkthrough of scaled dot-product attention with a live Mermaid diagram and LaTeX math.'
+pubDate: 'Apr 18 2026'
+---
+
+This post demonstrates the two features that matter most for ML-style writing:
+server-rendered **Mermaid diagrams** and **LaTeX math** via KaTeX.
+
+## The computation
+
+Given input $X \in \mathbb{R}^{n \times d}$, attention projects it into three matrices
+and computes:
+
+$$
+\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V
+$$
+
+where $Q = XW_Q$, $K = XW_K$, $V = XW_V$.
+
+## The data flow
+
+```mermaid
+flowchart LR
+    X[Input X] --> Q[Linear W_Q]
+    X --> K[Linear W_K]
+    X --> V[Linear W_V]
+    Q --> Score["QK^T / √d_k"]
+    K --> Score
+    Score --> SM[softmax]
+    SM --> Out["Output = softmax(...) · V"]
+    V --> Out
+```
+
+The Mermaid block above was rendered to pure SVG at build time &mdash; no client JS.
+Inspect the page source and you'll see an inline `<svg>` rather than a `<pre class="mermaid">`.
+
+## Why this matters
+
+- **Fast**: zero JavaScript shipped for diagrams.
+- **Portable**: diagram lives in the Markdown, not a separate file.
+- **Version-controlled**: diffs show up in git.
+
+## Extension: swap in D2
+
+If you'd rather use [D2](https://d2lang.com) (prettier defaults, better dark mode):
+
+```bash
+pnpm add astro-d2
+brew install d2
+```
+
+Then add `d2()` to `integrations` in `astro.config.mjs` and use `` ```d2 `` code fences.
