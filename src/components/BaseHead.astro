@@ -32,6 +32,18 @@ const { title, description, image = FallbackImage } = Astro.props;
 />
 <meta name="generator" content={Astro.generator} />
 
+<!-- No-flash theme init: must run before paint -->
+<script is:inline>
+	(function () {
+		try {
+			const stored = localStorage.getItem('theme');
+			if (stored === 'dark' || stored === 'light') {
+				document.documentElement.dataset.theme = stored;
+			}
+		} catch (_) {}
+	})();
+</script>
+
 <Font cssVariable="--font-atkinson" preload />
 
 <!-- KaTeX CSS for math rendering -->
